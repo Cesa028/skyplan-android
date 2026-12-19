@@ -61,8 +61,8 @@ public class UpdaterPlugin extends Plugin {
     public void install(PluginCall call) {
         String version = call.getString("version");
         String sha = call.getString("sha256");
-        Long sizeObj = call.getLong("size");
-        long size = sizeObj == null ? -1 : sizeObj;
+        // getLong di Capacitor accetta solo Long: una dimensione sotto i 2 GB arriva come Integer. optLong li accetta tutti.
+        long size = call.getData().optLong("size", -1);
         int[] nv = parse(version);
         String installed;
         try {

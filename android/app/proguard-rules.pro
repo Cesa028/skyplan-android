@@ -24,3 +24,4 @@
 -keep class com.cesa028.skyplan.DflightPlugin { *; }
 -keep class com.cesa028.skyplan.DflightActivity { *; }
 -keep class com.cesa028.skyplan.DriveAuthPlugin { *; }
+-keep class com.cesa028.skyplan.UpdaterPlugin { *; }

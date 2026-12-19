@@ -21,10 +21,16 @@ public class DflightPlugin extends Plugin {
 
     @PluginMethod
     public void saveCredentials(PluginCall call) {
-        String user = call.getString("user", "").trim();
-        String password = call.getString("password", "");
+        String rawUser = call.getString("user");
+        String rawPassword = call.getString("password");
+        String user = rawUser == null ? "" : rawUser.trim();
+        String password = rawPassword == null ? "" : rawPassword;
         if (user.isEmpty() || password.isEmpty()) {
             call.reject("Inserisci nome utente e password.");
+            return;
+        }
+        if (user.length() > 200 || password.length() > 200) {
+            call.reject("Nome utente o password troppo lunghi.");
             return;
         }
         try {

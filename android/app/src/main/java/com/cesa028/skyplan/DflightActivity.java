@@ -69,12 +69,20 @@ public class DflightActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 String script = autologinScript(app);
-                if (script != null && url != null && url.contains("d-flight.it")) view.evaluateJavascript(script, null);
+                // Le credenziali vanno solo alle pagine https di d-flight.it (controllo sul dominio esatto)
+                if (script != null && isDflight(url)) view.evaluateJavascript(script, null);
             }
         });
         w.loadUrl(URL);
         web = w;
         return w;
+    }
+
+    static boolean isDflight(String url) {
+        if (url == null) return false;
+        android.net.Uri u = android.net.Uri.parse(url);
+        String host = u.getHost();
+        return "https".equals(u.getScheme()) && host != null && (host.equals("d-flight.it") || host.endsWith(".d-flight.it"));
     }
 
     private static String autologinScript(Context ctx) {

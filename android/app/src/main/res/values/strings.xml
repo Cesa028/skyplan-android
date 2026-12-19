@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Skyplan</string>
+    <string name="title_activity_main">Skyplan</string>
+    <string name="package_name">com.cesa028.skyplan</string>
+    <string name="custom_url_scheme">com.cesa028.skyplan</string>
+</resources>

@@ -3,6 +3,7 @@ package com.cesa028.skyplan;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.PluginHandle;
 import ee.forgr.capacitor.social.login.GoogleProvider;
@@ -22,6 +23,27 @@ public class MainActivity extends BridgeActivity implements ModifiedMainActivity
         registerPlugin(UpdaterPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // Gesto / tasto indietro: prima chiede all'app (chiude la finestra aperta o torna a Pianifica),
+        // se l'app non ha niente da chiudere si esce come al solito.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (getBridge() == null || getBridge().getWebView() == null) {
+                    exitApp();
+                    return;
+                }
+                getBridge().getWebView().evaluateJavascript(
+                    "(function(){try{return !!(window.__skyplanBack && window.__skyplanBack())}catch(e){return false}})()",
+                    result -> {
+                        if (!"true".equals(result)) exitApp();
+                    });
+            }
+        });
+    }
+
+    /** Come il "indietro" normale di Android: l'app va in secondo piano. */
+    private void exitApp() {
+        moveTaskToBack(true);
     }
 
     @Override
